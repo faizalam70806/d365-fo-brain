@@ -10,6 +10,10 @@ little every day, and the graph shows how D365 concepts connect.
 
 Built on Andrej Karpathy's "LLM Wiki" pattern.
 
+<img src="assets/wiki-graph.png" width="100%" alt="Link graph of the wiki so far: data entities, chain of command, extensions vs overlayering, procure to pay and six more D365 concepts connected by their cross-references">
+
+<sub>The wiki's link graph so far, drawn from the pages' own <code>[[links]]</code>.</sub>
+
 ## What's inside so far
 
 10 linked wiki pages, each sourced from Microsoft Learn:
@@ -91,6 +95,14 @@ Claude reads is sent to the model.
 - **Week 2 — feed:** 3 sources a day, 1 question a day.
 - **Week 3 — connect:** map Procure-to-Pay end to end; first cheat sheet in `output/`.
 - **Week 4 — tighten:** run the review twice, merge weak pages, screenshot the graph.
+
+## Feedback
+
+If this setup helps you learn D365, a ⭐ helps other people find it. Spotted a mistake in a wiki page? [Open an issue](https://github.com/faizalam70806/d365-fo-brain/issues) with the page name and the correct source.
+
+## License
+
+[MIT](LICENSE). The wiki summarises public Microsoft Learn documentation, which keeps its own terms.
 
 ---
 
