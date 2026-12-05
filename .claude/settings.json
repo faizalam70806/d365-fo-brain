@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Edit(wiki/**)",
+      "Write(wiki/**)",
+      "Edit(output/**)",
+      "Write(output/**)"
+    ],
+    "deny": [
+      "Edit(raw/**)",
+      "Write(raw/**)",
+      "Bash(rm:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}
