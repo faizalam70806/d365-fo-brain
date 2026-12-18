@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 916" width="1280" height="916">
+<title>D365 F&amp;O Brain topic connections</title>
+<rect width="100%" height="100%" fill="#f7f9fc"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="40" y="47" font-size="27" font-weight="bold" fill="#182b40">D365 F&amp;O Brain</text>
+<text x="1240" y="46" text-anchor="end" font-size="18" fill="#405777">40 topics  /  69 linked pairs</text>
+<g fill="none" stroke-opacity=".44" stroke-width="1.5">
+<path d="M420 403 C460 403 460 434 420 434" stroke="#674393"/>
+<path d="M420 403 C471 403 471 465 420 465" stroke="#674393"/>
+<path d="M420 613 C460 613 460 644 420 644" stroke="#126789"/>
+<path d="M420 613 C493 613 493 737 420 737" stroke="#126789"/>
+<path d="M420 613 C504 613 504 768 420 768" stroke="#126789"/>
+<path d="M420 613 C480 613 480 527 420 527" stroke="#126789"/>
+<path d="M420 613 C515 613 515 799 420 799" stroke="#126789"/>
+<path d="M420 644 C471 644 471 706 420 706" stroke="#126789"/>
+<path d="M420 644 C490 644 490 527 420 527" stroke="#126789"/>
+<path d="M860 675 C808 675 808 737 860 737" stroke="#85500d"/>
+<path d="M860 675 C640 675 640 286 420 286" stroke="#647b99"/>
+<path d="M860 675 C640 675 640 317 420 317" stroke="#647b99"/>
+<path d="M860 706 C797 706 797 799 860 799" stroke="#85500d"/>
+<path d="M860 706 C767 706 767 527 860 527" stroke="#85500d"/>
+<path d="M860 706 C775 706 775 861 860 861" stroke="#85500d"/>
+<path d="M860 737 C819 737 819 768 860 768" stroke="#85500d"/>
+<path d="M860 737 C797 737 797 830 860 830" stroke="#85500d"/>
+<path d="M420 131 C640 131 640 162 860 162" stroke="#647b99"/>
+<path d="M420 131 C460 131 460 162 420 162" stroke="#11685d"/>
+<path d="M420 131 C471 131 471 193 420 193" stroke="#11685d"/>
+<path d="M420 131 C504 131 504 286 420 286" stroke="#11685d"/>
+<path d="M420 131 C640 131 640 558 860 558" stroke="#647b99"/>
+<path d="M860 131 C786 131 786 255 860 255" stroke="#315ca0"/>
+<path d="M860 131 C615 131 615 799 860 799" stroke="#315ca0"/>
+<path d="M860 162 C640 162 640 193 420 193" stroke="#647b99"/>
+<path d="M860 162 C640 162 640 434 420 434" stroke="#647b99"/>
+<path d="M860 162 C819 162 819 193 860 193" stroke="#315ca0"/>
+<path d="M860 162 C640 162 640 737 420 737" stroke="#647b99"/>
+<path d="M860 768 C640 768 640 286 420 286" stroke="#647b99"/>
+<path d="M860 768 C734 768 734 496 860 496" stroke="#85500d"/>
+<path d="M860 341 C797 341 797 434 860 434" stroke="#a64627"/>
+<path d="M860 341 C764 341 764 527 860 527" stroke="#a64627"/>
+<path d="M860 341 C743 341 743 589 860 589" stroke="#a64627"/>
+<path d="M860 372 C640 372 640 162 420 162" stroke="#647b99"/>
+<path d="M860 372 C640 372 640 434 420 434" stroke="#647b99"/>
+<path d="M860 372 C786 372 786 496 860 496" stroke="#a64627"/>
+<path d="M860 372 C764 372 764 558 860 558" stroke="#a64627"/>
+<path d="M420 162 C460 162 460 193 420 193" stroke="#11685d"/>
+<path d="M420 162 C471 162 471 224 420 224" stroke="#11685d"/>
+<path d="M420 162 C640 162 640 527 860 527" stroke="#647b99"/>
+<path d="M420 193 C482 193 482 286 420 286" stroke="#11685d"/>
+<path d="M420 193 C493 193 493 317 420 317" stroke="#11685d"/>
+<path d="M420 434 C460 434 460 465 420 465" stroke="#674393"/>
+<path d="M420 434 C471 434 471 496 420 496" stroke="#674393"/>
+<path d="M420 434 C556 434 556 737 420 737" stroke="#674393"/>
+<path d="M420 224 C460 224 460 255 420 255" stroke="#11685d"/>
+<path d="M420 224 C640 224 640 403 860 403" stroke="#647b99"/>
+<path d="M420 465 C471 465 471 527 420 527" stroke="#674393"/>
+<path d="M420 675 C460 675 460 706 420 706" stroke="#126789"/>
+<path d="M420 675 C482 675 482 768 420 768" stroke="#126789"/>
+<path d="M420 255 C471 255 471 317 420 317" stroke="#11685d"/>
+<path d="M420 255 C640 255 640 255 860 255" stroke="#647b99"/>
+<path d="M420 286 C640 286 640 496 860 496" stroke="#647b99"/>
+<path d="M420 496 C534 496 534 737 420 737" stroke="#674393"/>
+<path d="M860 193 C640 193 640 317 420 317" stroke="#647b99"/>
+<path d="M420 706 C460 706 460 737 420 737" stroke="#126789"/>
+<path d="M420 737 C460 737 460 768 420 768" stroke="#126789"/>
+<path d="M420 737 C597 737 597 317 420 317" stroke="#126789"/>
+<path d="M420 737 C471 737 471 799 420 799" stroke="#126789"/>
+<path d="M420 737 C640 737 640 861 860 861" stroke="#647b99"/>
+<path d="M860 403 C808 403 808 465 860 465" stroke="#a64627"/>
+<path d="M860 224 C819 224 819 255 860 255" stroke="#315ca0"/>
+<path d="M860 224 C702 224 702 589 860 589" stroke="#315ca0"/>
+<path d="M860 434 C819 434 819 465 860 465" stroke="#a64627"/>
+<path d="M860 434 C808 434 808 496 860 496" stroke="#a64627"/>
+<path d="M860 434 C797 434 797 527 860 527" stroke="#a64627"/>
+<path d="M860 465 C786 465 786 589 860 589" stroke="#a64627"/>
+<path d="M860 799 C745 799 745 558 860 558" stroke="#85500d"/>
+<path d="M860 830 C734 830 734 558 860 558" stroke="#85500d"/>
+</g>
+<text x="404" y="100" text-anchor="end" fill="#11685d" font-size="16" font-weight="bold">EXTENSION AND USER INTERFACE</text>
+<circle cx="420" cy="131" r="5" fill="#11685d"/><text x="404" y="136" text-anchor="end" font-size="17" fill="#182b40">Chain of Command (CoC)</text>
+<circle cx="420" cy="162" r="5" fill="#11685d"/><text x="404" y="167" text-anchor="end" font-size="17" fill="#182b40">Event handlers</text>
+<circle cx="420" cy="193" r="5" fill="#11685d"/><text x="404" y="198" text-anchor="end" font-size="17" fill="#182b40">Extensions vs overlayering</text>
+<circle cx="420" cy="224" r="5" fill="#11685d"/><text x="404" y="229" text-anchor="end" font-size="17" fill="#182b40">Forms and form patterns</text>
+<circle cx="420" cy="255" r="5" fill="#11685d"/><text x="404" y="260" text-anchor="end" font-size="17" fill="#182b40">Menu items</text>
+<circle cx="420" cy="286" r="5" fill="#11685d"/><text x="404" y="291" text-anchor="end" font-size="17" fill="#182b40">Models and packages</text>
+<circle cx="420" cy="317" r="5" fill="#11685d"/><text x="404" y="322" text-anchor="end" font-size="17" fill="#182b40">Security: roles, duties, privileges</text>
+<text x="876" y="100" text-anchor="start" fill="#315ca0" font-size="16" font-weight="bold">INTEGRATION AND REPORTS</text>
+<circle cx="860" cy="131" r="5" fill="#315ca0"/><text x="876" y="136" text-anchor="start" font-size="17" fill="#182b40">Data contracts</text>
+<circle cx="860" cy="162" r="5" fill="#315ca0"/><text x="876" y="167" text-anchor="start" font-size="17" fill="#182b40">Data entities</text>
+<circle cx="860" cy="193" r="5" fill="#315ca0"/><text x="876" y="198" text-anchor="start" font-size="17" fill="#182b40">OData and the Data management framework</text>
+<circle cx="860" cy="224" r="5" fill="#315ca0"/><text x="876" y="229" text-anchor="start" font-size="17" fill="#182b40">RDP and temporary tables</text>
+<circle cx="860" cy="255" r="5" fill="#315ca0"/><text x="876" y="260" text-anchor="start" font-size="17" fill="#182b40">SSRS reports</text>
+<text x="876" y="310" text-anchor="start" fill="#a64627" font-size="16" font-weight="bold">X++ LANGUAGE AND DATA</text>
+<circle cx="860" cy="341" r="5" fill="#a64627"/><text x="876" y="346" text-anchor="start" font-size="17" fill="#182b40">Debugging X++</text>
+<circle cx="860" cy="372" r="5" fill="#a64627"/><text x="876" y="377" text-anchor="start" font-size="17" fill="#182b40">Extended data types and enums</text>
+<circle cx="860" cy="403" r="5" fill="#a64627"/><text x="876" y="408" text-anchor="start" font-size="17" fill="#182b40">Queries and QueryRun</text>
+<circle cx="860" cy="434" r="5" fill="#a64627"/><text x="876" y="439" text-anchor="start" font-size="17" fill="#182b40">Record buffers</text>
+<circle cx="860" cy="465" r="5" fill="#a64627"/><text x="876" y="470" text-anchor="start" font-size="17" fill="#182b40">Select statements and joins</text>
+<circle cx="860" cy="496" r="5" fill="#a64627"/><text x="876" y="501" text-anchor="start" font-size="17" fill="#182b40">Tables, fields and relations</text>
+<circle cx="860" cy="527" r="5" fill="#a64627"/><text x="876" y="532" text-anchor="start" font-size="17" fill="#182b40">Transactions and exception handling</text>
+<circle cx="860" cy="558" r="5" fill="#a64627"/><text x="876" y="563" text-anchor="start" font-size="17" fill="#182b40">X++ fundamentals and objects</text>
+<circle cx="860" cy="589" r="5" fill="#a64627"/><text x="876" y="594" text-anchor="start" font-size="17" fill="#182b40">X++ performance</text>
+<text x="404" y="372" text-anchor="end" fill="#674393" font-size="16" font-weight="bold">LEDGER AND REFERENCE DATA</text>
+<circle cx="420" cy="403" r="5" fill="#674393"/><text x="404" y="408" text-anchor="end" font-size="17" fill="#182b40">Account structures</text>
+<circle cx="420" cy="434" r="5" fill="#674393"/><text x="404" y="439" text-anchor="end" font-size="17" fill="#182b40">Financial dimensions</text>
+<circle cx="420" cy="465" r="5" fill="#674393"/><text x="404" y="470" text-anchor="end" font-size="17" fill="#182b40">General ledger</text>
+<circle cx="420" cy="496" r="5" fill="#674393"/><text x="404" y="501" text-anchor="end" font-size="17" fill="#182b40">Number sequences</text>
+<circle cx="420" cy="527" r="5" fill="#674393"/><text x="404" y="532" text-anchor="end" font-size="17" fill="#182b40">Record to report</text>
+<text x="404" y="582" text-anchor="end" fill="#126789" font-size="16" font-weight="bold">PURCHASING AND SALES</text>
+<circle cx="420" cy="613" r="5" fill="#126789"/><text x="404" y="618" text-anchor="end" font-size="17" fill="#182b40">Accounts payable</text>
+<circle cx="420" cy="644" r="5" fill="#126789"/><text x="404" y="649" text-anchor="end" font-size="17" fill="#182b40">Accounts receivable</text>
+<circle cx="420" cy="675" r="5" fill="#126789"/><text x="404" y="680" text-anchor="end" font-size="17" fill="#182b40">Inventory management</text>
+<circle cx="420" cy="706" r="5" fill="#126789"/><text x="404" y="711" text-anchor="end" font-size="17" fill="#182b40">Order to cash</text>
+<circle cx="420" cy="737" r="5" fill="#126789"/><text x="404" y="742" text-anchor="end" font-size="17" fill="#182b40">Procure to pay (Source to pay)</text>
+<circle cx="420" cy="768" r="5" fill="#126789"/><text x="404" y="773" text-anchor="end" font-size="17" fill="#182b40">Product receipts</text>
+<circle cx="420" cy="799" r="5" fill="#126789"/><text x="404" y="804" text-anchor="end" font-size="17" fill="#182b40">Vendor payment journals</text>
+<text x="876" y="644" text-anchor="start" fill="#85500d" font-size="16" font-weight="bold">DEVELOPMENT AND EXECUTION</text>
+<circle cx="860" cy="675" r="5" fill="#85500d"/><text x="876" y="680" text-anchor="start" font-size="16" fill="#182b40">Architecture and development environments</text>
+<circle cx="860" cy="706" r="5" fill="#85500d"/><text x="876" y="711" text-anchor="start" font-size="17" fill="#182b40">Batch processing</text>
+<circle cx="860" cy="737" r="5" fill="#85500d"/><text x="876" y="742" text-anchor="start" font-size="12" fill="#182b40">Build, deployment and application lifecycle management</text>
+<circle cx="860" cy="768" r="5" fill="#85500d"/><text x="876" y="773" text-anchor="start" font-size="17" fill="#182b40">Database synchronization</text>
+<circle cx="860" cy="799" r="5" fill="#85500d"/><text x="876" y="804" text-anchor="start" font-size="17" fill="#182b40">SysOperation framework</text>
+<circle cx="860" cy="830" r="5" fill="#85500d"/><text x="876" y="835" text-anchor="start" font-size="17" fill="#182b40">SysTest framework</text>
+<circle cx="860" cy="861" r="5" fill="#85500d"/><text x="876" y="866" text-anchor="start" font-size="17" fill="#182b40">Workflow framework</text>
+</g>
+</svg>
