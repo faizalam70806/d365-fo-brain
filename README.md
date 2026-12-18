@@ -10,40 +10,63 @@ little every day, and the graph shows how D365 concepts connect.
 
 Built on Andrej Karpathy's "LLM Wiki" pattern.
 
-<img src="assets/wiki-graph.png" width="100%" alt="Link graph of the wiki so far: data entities, chain of command, extensions vs overlayering, procure to pay and six more D365 concepts connected by their cross-references">
+## Phase 2 · learn by tracing a transaction
 
-<sub>The wiki's link graph so far, drawn from the pages' own <code>[[links]]</code>.</sub>
+Open the [wiki index](wiki/index.md) for 40 topics and six Microsoft
+Learn reading guides. Start with the [roadmap](output/learning-roadmap.md)
+or follow a [partial receipt](wiki/product-receipts.md) into
+[invoice matching](wiki/accounts-payable.md) and
+[payment](wiki/vendor-payment-journals.md).
 
-## What's inside so far
+[![Topic connections drawn from reciprocal wiki links](assets/wiki-graph.svg)](assets/wiki-graph.svg)
 
-10 linked wiki pages, each sourced from Microsoft Learn:
+The graph shows topic links once per pair. The index and source summaries
+are navigation aids and are excluded. Open the folder as an Obsidian
+vault for interactive backlinks. GitHub readers can use the **read**
+links in the index.
 
-- **Extensibility:** Chain of Command · Extensions vs overlayering ·
-  Event handlers · Models and packages
-- **Data:** Data entities · OData and data management · Financial
-  dimensions · Number sequences
-- **Security:** Roles, duties and privileges
-- **Process:** Procure to pay (with a flow diagram)
+## Practice library
 
-Plus `output/xpp-extensibility-cheat-sheet.md`. Anything not yet confirmed
-by a source is marked **[general knowledge]**. The list of gaps to fill
-next is at the bottom of [`wiki/index.md`](wiki/index.md).
+- [X++ developer cheat sheet](output/xpp-developer-cheat-sheet.md)
+- [SQL to X++ comparison guide](output/sql-to-xpp.md)
+- [D365 F&O technical interview bank](output/interview-bank.md)
+- [Technical vocabulary glossary](output/technical-glossary.md)
+- [Common errors and troubleshooting](output/troubleshooting.md)
+- [X++ debugging checklist](output/debugging-checklist.md)
+- [ERP business process reference](output/erp-process-reference.md)
+- [Progressive hands-on labs](output/hands-on-labs.md)
+- [Learning roadmap](output/learning-roadmap.md)
+- [Revision and active recall workbook](output/revision-workbook.md)
+- [Original extensibility cheat sheet](output/xpp-extensibility-cheat-sheet.md)
+
+[Vendor delivery code studies](cases/vendor-delivery.md) follow a PO button,
+exception scan, security grants, report and OData entity in a separate
+public project. Its offline checks passed. Native compilation and runtime
+verification remain pending. All teaching snippets are untested.
+
+## Continue with any coding agent
+
+Read [AGENTS.md](AGENTS.md) for eight manual workflows and
+[progress](PROGRESS.md) for open evidence. Run `python3 tools/audit.py`
+from the root. Add `--graph` to rebuild the SVG after changing links.
+The default check is offline. See the [changelog](CHANGELOG.md).
 
 ## How it works
 
 | Folder | What's in it | Who writes it |
 | :--- | :--- | :--- |
-| `raw/` | Sources: my notes, doc excerpts, transcripts, X++ labs | Me (Claude never edits it) |
-| `wiki/` | One linked page per concept, process, table or class | Claude |
-| `output/` | Cheat sheets, explainers, weekly reviews, post drafts | Claude, from `wiki/` only |
+| `raw/` | Sources: my notes, doc excerpts, transcripts, X++ labs | Me (read-only for agents) |
+| `wiki/` | One linked page per concept, process, table or class | Claude or another agent |
+| `output/` | Cheat sheets, explainers, weekly reviews, post drafts | Agents, from `wiki/` only |
 | `CLAUDE.md` | The rulebook Claude loads every session | Me + Claude |
 | `.claude/skills/` | Saved workflows: `ingest`, `ask`, `weekly-review`, `draft-post` | — |
 
-`.claude/settings.json` **enforces** the rules: Claude is denied edits to
-`raw/`, `rm`, and `git push`. Rules in `CLAUDE.md` are requests;
-permissions are guarantees.
+The Claude-specific settings deny raw edits, removal commands and
+`git push`. Other tools must follow the same boundaries. Public Learn
+references can support direct expansion. Files beginning with an
+underscore in raw are instructions and are skipped.
 
-## Set up (about 20 minutes)
+## Claude Code setup (optional)
 
 1. Install [Claude Desktop](https://claude.com/download) (Pro or Max) and
    [Obsidian](https://obsidian.md).
@@ -63,7 +86,7 @@ permissions are guarantees.
 
 6. Open Obsidian's graph view.
 
-## Daily use
+## Claude Code daily use
 
 | You want to… | Type |
 | :--- | :--- |
@@ -72,26 +95,21 @@ permissions are guarantees.
 | Check wiki health | `/weekly-review` |
 | Draft a learn-in-public post | `/draft-post` |
 
-## Autopilot (optional)
+## Optional routines
 
-In the Code tab: **Scheduled → New task**, local, this folder.
-
-- **nightly-ingest** (daily): *Run the ingest skill on any new files in
-  raw/, then write output/daily-log.md with three lines: what you added,
-  what you changed, what needs my decision.*
-- **weekly-review** (Sundays): *Run the weekly-review skill.*
-
-Local tasks only run while the app is open and the computer is awake.
+These are manual prompts. This repository installs no timers.
+Ask for ingestion when you add notes. Once a week ask for a read-only
+wiki review and a dated report. Drafts stay local until you publish.
 
 ## Privacy
 
-This vault contains only public Microsoft documentation and demo data
-(Contoso / USMF). No client, employer or customer data. Everything
-Claude reads is sent to the model.
+Use public Learn material and synthetic Contoso or USMF examples. Keep
+public project observations in `cases/`. Exclude private business data,
+credentials and identifying runtime logs from model inputs and commits.
 
 ## 30-day plan
 
-- **Week 1 — build:** set up, ingest 5 sources, save 2 answers, schedule tasks.
+- **Week 1 — build:** set up, ingest 5 sources, save 2 answers, plan reviews.
 - **Week 2 — feed:** 3 sources a day, 1 question a day.
 - **Week 3 — connect:** map Procure-to-Pay end to end; first cheat sheet in `output/`.
 - **Week 4 — tighten:** run the review twice, merge weak pages, screenshot the graph.

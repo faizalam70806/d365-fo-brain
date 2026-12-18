@@ -1,8 +1,8 @@
 ---
 type: concept
 module: Organization administration
-sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/number-sequence-overview]
-updated: 2026-12-05
+sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/number-sequence-overview, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/set-up-number-sequences-individual-basis]
+updated: 2026-12-19
 ---
 
 # Number sequences
@@ -34,7 +34,7 @@ segment** such as the legal entity code.
 
 | | Continuous | Non-continuous |
 | :--- | :--- | :--- |
-| Gaps? | **Never**: cancelled numbers are recycled | May skip numbers |
+| Gaps? | Designed to avoid gaps, cleanup may be needed | May skip numbers |
 | Order? | Numbers may be used out of order | Used in order |
 | Performance | Slower (needs cleanup after crashes) | Faster |
 | Use when | A regulation demands no gaps | **Default choice** |
@@ -47,13 +47,14 @@ segment** such as the legal entity code.
 
 ## Where to set them up
 
-- Organization administration pages (form `NumberSequenceTableListPage`).
-- Each module's **parameters** page has a Number sequences tab that maps
-  references (e.g. "Purchase order") to a sequence.
-- [general knowledge] Menu path: **Organization administration → Number
+- Associate a reference with a sequence in its intended scope.
+- Check the reference assignment and scope when the same number
+  appears in two companies.
+- Setup path: **Organization administration → Number
   sequences → Number sequences**.
 
 ## Related
 
 - [[procure-to-pay]] (PO numbers, invoice vouchers)
 - [[financial-dimensions]]
+- [[learn-ledger]]
