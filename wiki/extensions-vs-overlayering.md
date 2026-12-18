@@ -1,15 +1,14 @@
 ---
 type: concept
 module: Platform / X++ extensibility
-sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/customization-overlayering-extensions]
-updated: 2026-12-05
+sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/customization-overlayering-extensions, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/extensibility-home-page]
+updated: 2026-12-19
 ---
 
 # Extensions vs overlayering
 
-**One line:** two ways to customize D365 F&O. Overlayering *replaces*
-standard code in a higher layer; extensions *add to* it from a separate
-package. Extensions are the way to go.
+**One line:** Extensions add functionality from a separate package. Legacy
+overlayering replaced standard elements in a higher layer.
 
 ## Overlayering
 
@@ -18,8 +17,8 @@ package. Extensions are the way to go.
 - The overlaying model must sit in the **same package** as the model it
   changes.
 - Microsoft notes this can make upgrades more expensive, because your
-  changes are tangled with theirs. [general knowledge: Microsoft's own
-  application models are now locked against overlayering.]
+  changes are tangled with theirs. Microsoft now supports extensions as the
+  customization framework. Overlayering is historical context only.
 
 ## Extensions
 
@@ -46,7 +45,7 @@ EDTs, queries, menus, security roles and duties (see
 
 ### Framework events
 
-Standard events are **multicast delegates**: every subscriber is called,
+Framework events can have **multiple subscribers**. Handlers run
 in **no guaranteed order**, inside the same transaction as the base method.
 
 ## Related
@@ -54,3 +53,4 @@ in **no guaranteed order**, inside the same transaction as the base method.
 - [[chain-of-command]]
 - [[event-handlers]]
 - [[models-and-packages]]
+- [[learn-extension]]

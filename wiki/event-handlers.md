@@ -1,8 +1,8 @@
 ---
 type: concept
 module: Platform / X++ extensibility
-sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/customization-overlayering-extensions, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc]
-updated: 2026-12-05
+sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/debug-xpp, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/customization-overlayering-extensions, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-events, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/customize-model-elements-extensions]
+updated: 2026-12-19
 ---
 
 # Event handlers
@@ -11,52 +11,53 @@ updated: 2026-12-05
 event fires (a method is called, a record is inserted, a form opens),
 letting you react without changing the original code.
 
-> [!note] Needs a source
-> The attribute names and code below are **[general knowledge]**, not
-> yet confirmed from a source. Add the Microsoft Learn page on event
-> handlers to `raw/` and run `/ingest` to verify them.
+## Which event can see the business fact?
 
-## Verified from sources
+A buyer clicks a button. An import never clicks it. If both paths should
+check a record, start at the shared table validation and prove that each
+path raises the event. A control click alone only tells you about the UI.
 
-- Framework events are **multicast**: all handlers run, in **no
-  guaranteed order**, inside the base method's transaction
-  ([[extensions-vs-overlayering]]).
-- `[Hookable(false)]` on a method blocks pre/post handlers (and
-  [[chain-of-command]]).
-- In Visual Studio, the **Events** node on a table or form lists its
-  events; right-click → **Copy event handler method** gives you a ready
-  stub, and **Find event handlers** shows who subscribes.
+| Extension point | Documented example | What to inspect |
+| --- | --- | --- |
+| Method | `PreHandlerFor` or `PostHandlerFor` | Arguments in `XppPrePostArgs`, return value after execution |
+| Table | `DataEventHandler` with `DataEventType::ValidatedWrite` | Record and validation result |
+| Form control | `FormControlEventHandler` with `FormControlEventType::Clicked` | Sender and click arguments |
+| Form data source | `FormDataSourceEventHandler` with `FormDataSourceEventType::ValidatingWrite` | Current form record and cancellation |
+| Delegate | `SubscribesTo` | Publisher's declared parameter list |
 
-## Kinds of handlers [general knowledge]
+## Trace a post-handler
 
-| Kind | Attribute | Typical use |
-| :--- | :--- | :--- |
-| Pre-handler | `[PreHandlerFor(classStr(C), methodStr(C, m))]` | Check or change arguments before a method |
-| Post-handler | `[PostHandlerFor(classStr(C), methodStr(C, m))]` | Read or change the return value after |
-| Table data event | `[DataEventHandler(tableStr(T), DataEventType::Inserted)]` | React to insert/update/delete/validate |
-| Form event | `[FormEventHandler(formStr(F), FormEventType::Initialized)]` | React to form lifecycle |
-| Delegate | `[SubscribesTo(classStr(C), delegateStr(C, d))]` | Hook a point Microsoft exposed on purpose |
+Publisher runs → post-handler reads its result → control returns.
+Untested X++ fragment using the Learn publisher example, inside a handler class.
+Check the actual method's return type before assigning it.
 
 ```xpp
-class MyCustTableHandlers
+[PostHandlerFor(classStr(MyClass2), methodStr(MyClass2, publisher))]
+public static void inspectResult(XppPrePostArgs _args)
 {
-    [PostHandlerFor(classStr(MyBaseClass), methodStr(MyBaseClass, doSomething))]
-    public static void MyBaseClass_Post_doSomething(XppPrePostArgs _args)
-    {
-        int result = _args.getReturnValue();
-        // react to the result
-    }
+    int result = _args.getReturnValue();
 }
 ```
 
-## CoC or event handler?
+Pre/post hooks are sensitive to changes in the publisher signature. Prefer
+a suitable published delegate when available. Use **Copy event handler method** on the intended event in Visual Studio.
+Break inside the generated stub and inspect the call stack and sender.
+Use **Find event handlers** to check other subscribers. Framework events
+can invoke several handlers in the caller's transaction. Do not depend
+on order or treat a notification as proof of commit.
 
-[general knowledge] Prefer [[chain-of-command]] when you need access to
-protected members, or need to run code both before and after in one place.
-Event handlers suit loosely coupled reactions and delegates that
-Microsoft provides as official extension points.
+## Interview and recall
+
+Why choose [[chain-of-command]] for work around a method? A wrapper
+can keep state across `next` and use accessible protected members.
+Check `[Hookable(false)]` before designing a pre/post handler or wrapper.
+From memory, name two paths to a write and the event you would test on both.
 
 ## Related
 
 - [[chain-of-command]]
 - [[extensions-vs-overlayering]]
+- [[transactions-and-exceptions]]
+- [[edts-and-enums]]
+- [[forms-and-patterns]]
+- [[learn-extension]]

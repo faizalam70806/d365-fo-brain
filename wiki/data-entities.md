@@ -1,8 +1,8 @@
 ---
 type: concept
 module: Platform / Data management
-sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/data-entities]
-updated: 2026-12-05
+sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/data-entities, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/data-import-export-job, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/customization-overlayering-extensions]
+updated: 2026-12-19
 ---
 
 # Data entities
@@ -16,7 +16,7 @@ used for integration, import/export and APIs.
 | Scenario | Switch on the entity | How |
 | :--- | :--- | :--- |
 | **Synchronous** APIs | **Enable public API** | OData services (see [[odata-and-data-management]]) |
-| **Asynchronous** bulk import/export | **Enable data management capabilities** | Data management framework, via a **staging table** |
+| **Asynchronous** bulk import/export | **Enable data management capabilities** | Data management framework, typically via a **staging table** |
 
 The staging table is generated when data management is enabled.
 
@@ -30,8 +30,9 @@ The staging table is generated when data management is enabled.
 | Document | Multi-level working documents | Sales orders, purchase orders, journals |
 | Transaction | Posted, read-only history | Posted invoices |
 
-Typical data-migration order: parameter → reference → master → document
-[general knowledge].
+Sequence imports by functional dependency. For example, load a vendor
+before a document that references it. Categories alone cannot determine
+the full job order.
 
 ## Creating one
 
@@ -57,3 +58,5 @@ Entities can be extended (add fields) and their methods wrapped with
 - [[chain-of-command]]
 - [[extensions-vs-overlayering]]
 - [[financial-dimensions]] (dimensions are reference data)
+- [[learn-interfaces]]
+- [[procure-to-pay]]

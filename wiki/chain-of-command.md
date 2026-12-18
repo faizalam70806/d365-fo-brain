@@ -1,8 +1,8 @@
 ---
 type: concept
 module: Platform / X++ extensibility
-sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc]
-updated: 2026-12-05
+sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/customization-overlayering-extensions]
+updated: 2026-12-19
 ---
 
 # Chain of Command (CoC)
@@ -19,9 +19,11 @@ method with the **same signature** as the base method and call
 below it runs after. Several extensions can wrap the same method; they
 form a chain, and each `next` passes control along it.
 
+Untested X++ template. Substitute the real target and signature.
+
 ```xpp
-[ExtensionOf(classStr(MyBaseClass))]
-final class MyBaseClass_Extension
+[ExtensionOf(classStr(DemoBaseClass))]
+final class DemoBaseClass_Extension
 {
     public int doSomething(int _value)
     {
@@ -44,7 +46,8 @@ For tables and data entities the attribute uses `tableStr(...)`; for forms
 - `next` must be a **top-level statement**: not inside `if`, `while`,
   `for` or `do-while`, not after a `return`, not inside a logical
   expression. Since Platform update 21 it may be inside
-  `try`/`catch`/`finally`.
+  `try`/`catch`/`finally`. A method explicitly marked `[Replaceable]`
+  relaxes the unconditional call rule. Never rely on wrapper order.
 - You can wrap **public and protected** methods on classes, tables, data
   entities and forms. Private methods can't be wrapped.
 - **Static** methods can be wrapped (repeat the `static` keyword), except
@@ -74,3 +77,5 @@ CoC is the main tool of the extension model that replaced overlayering
 - [[event-handlers]]
 - [[data-entities]] (entity methods can be wrapped too)
 - [[models-and-packages]]
+- [[learn-extension]]
+- [[xpp-fundamentals]]
