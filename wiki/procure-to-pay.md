@@ -2,7 +2,7 @@
 type: process
 module: Procurement and sourcing / Accounts payable
 sources: [https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-overview, https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-areas, https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-procure-materials-services-overview, https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-manage-accounts-payable-overview, https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/record-receipt-goods-purchase-order, https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/tasks/vendor-payment-overview, https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching, https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/settlement-overview, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/number-sequence-overview, https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimensions, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/data-entities, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/sysadmin/role-based-security]
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Procure to pay (Source to pay)
@@ -69,6 +69,18 @@ See [[product-receipts]] and [[accounts-payable]].
 - Segregation of duties ([[security-roles-duties-privileges]]): the
   person who creates vendors shouldn't approve their payments.
 - Vendors and POs are exposed as master and document [[data-entities]].
+
+## Common mistake and debugging
+
+Treating the order, receipt and invoice as one event hides where a
+difference began. Compare quantity and price at each document, starting
+with the confirmation. If an invoice looks unpaid after payment, check
+whether the payment was settled against it.
+
+## Interview and active recall
+
+- **Interview:** What does three-way matching compare? The invoice lines, the purchase order and the product receipt.
+- **Recall:** Draw the route from requisition to payment. Which step is optional?
 
 ## Related
 
