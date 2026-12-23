@@ -1,11 +1,10 @@
 # D365 F&O Brain
 
-**A self-building knowledge base for learning Microsoft Dynamics 365
-Finance & Operations, X++ and SQL — written by Claude Code, browsed in
-Obsidian.**
+**A linked knowledge base for learning Microsoft Dynamics 365 Finance &
+Operations, X++ and SQL, browsed in Obsidian.**
 
-I save what I learn into `raw/`. Claude reads it, writes linked wiki
-pages, and answers my questions from that wiki only. The vault grows a
+I save what I learn into `raw/`. Each source becomes linked wiki pages,
+and my questions are answered from that wiki only. The vault grows a
 little every day, and the graph shows how D365 concepts connect.
 
 Built on Andrej Karpathy's "LLM Wiki" pattern.

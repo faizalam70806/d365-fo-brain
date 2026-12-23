@@ -1,0 +1,5 @@
+AI use
+
+An AI agent (Claude Code) writes the wiki pages in this project from the saved
+Microsoft Learn sources. The topics, the sources and the rules are chosen by
+Faiz Alam. Check a page against its linked source before you rely on it.
