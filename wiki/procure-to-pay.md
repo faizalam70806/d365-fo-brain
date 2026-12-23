@@ -1,8 +1,8 @@
 ---
 type: process
 module: Procurement and sourcing / Accounts payable
-sources: [https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-overview, https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-areas, https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-procure-materials-services-overview, https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-manage-accounts-payable-overview]
-updated: 2026-12-05
+sources: [https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-overview, https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-areas, https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-procure-materials-services-overview, https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-manage-accounts-payable-overview, https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/record-receipt-goods-purchase-order, https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/tasks/vendor-payment-overview, https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching, https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/settlement-overview, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/number-sequence-overview, https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimensions, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/data-entities, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/sysadmin/role-based-security]
+updated: 2026-12-23
 ---
 
 # Procure to pay (Source to pay)
@@ -11,7 +11,7 @@ updated: 2026-12-05
 supplier is paid". Microsoft's guidance calls the wider version **Source
 to pay**.
 
-## The flow
+## One purchasing route
 
 ```mermaid
 flowchart LR
@@ -34,10 +34,14 @@ flowchart LR
 | 4 | **Confirmation** | Confirming an approved PO creates a **confirmation journal**, a snapshot of what was agreed. Later changes can re-trigger approval |
 | 5 | **Product receipt** | Goods or services received against the PO |
 | 6 | **Vendor invoice** | Created from the confirmed PO (*Pending vendor invoices*). Under **three-way matching**, invoice lines are matched to PO and product receipt. **Simulated posting** prevalidates |
-| 7 | **Payment** | Supplier is paid and the invoice settled |
+| 7 | **Payment** | Record the payment and check settlement separately |
 
-Steps 5 and 7 are only briefly described in the sources; details marked
-[general knowledge] below need verifying.
+## Follow one partial delivery
+
+In USMF, order five and receive four. Keep the receipt reference and
+compare the posted quantity with the invoice. If the invoice says five,
+inspect the one-unit difference before authorizing payment.
+See [[product-receipts]] and [[accounts-payable]].
 
 ## The six Source-to-pay areas
 
@@ -55,16 +59,28 @@ Steps 5 and 7 are only briefly described in the sources; details marked
 - Also covered: disputes, credits, prepayments, promissory notes,
   cancelling or correcting payments, rebates.
 - **Invoice capture** can create vendor invoices from images (OCR).
-- [general knowledge] Payments are usually made in a **vendor payment
-  journal** (Accounts payable → Payments → Vendor payment journal).
+- Use [[vendor-payment-journals]] to review proposed payments or enter
+  a one-off payment. Verify the remaining open balance after settlement.
 
 ## Where the other pages fit
 
-- PO and invoice numbers come from [[number-sequences]].
-- Every PO line and invoice carries [[financial-dimensions]].
+- Use [[number-sequences]] for internal document references. Keep the vendor’s invoice reference separate.
+- PO lines and invoices can carry [[financial-dimensions]].
 - Segregation of duties ([[security-roles-duties-privileges]]): the
   person who creates vendors shouldn't approve their payments.
 - Vendors and POs are exposed as master and document [[data-entities]].
+
+## Common mistake and debugging
+
+Treating the order, receipt and invoice as one event hides where a
+difference began. Compare quantity and price at each document, starting
+with the confirmation. If an invoice looks unpaid after payment, check
+whether the payment was settled against it.
+
+## Interview and active recall
+
+- **Interview:** What does three-way matching compare? The invoice lines, the purchase order and the product receipt.
+- **Recall:** Draw the route from requisition to payment. Which step is optional?
 
 ## Related
 
@@ -72,3 +88,6 @@ Steps 5 and 7 are only briefly described in the sources; details marked
 - [[financial-dimensions]]
 - [[security-roles-duties-privileges]]
 - [[data-entities]]
+- [[learn-operations]]
+- [[order-to-cash]]
+- [[workflow-framework]]

@@ -1,14 +1,20 @@
 ---
 type: concept
 module: Organization administration
-sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/number-sequence-overview]
-updated: 2026-12-05
+sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/number-sequence-overview, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/set-up-number-sequences-individual-basis]
+updated: 2026-12-23
 ---
 
 # Number sequences
 
 **One line:** the engine that generates readable, unique IDs for records
 and documents: customer accounts, purchase orders, vouchers.
+
+## Two companies, the same number
+
+Contoso has two companies, and both create purchase order `PO-0001`.
+With a company scope that is expected, because each company counts
+separately. With a shared scope it would be a problem worth tracing.
 
 ## Scope: who shares the sequence
 
@@ -34,7 +40,7 @@ segment** such as the legal entity code.
 
 | | Continuous | Non-continuous |
 | :--- | :--- | :--- |
-| Gaps? | **Never**: cancelled numbers are recycled | May skip numbers |
+| Gaps? | Designed to avoid gaps, cleanup may be needed | May skip numbers |
 | Order? | Numbers may be used out of order | Used in order |
 | Performance | Slower (needs cleanup after crashes) | Faster |
 | Use when | A regulation demands no gaps | **Default choice** |
@@ -47,13 +53,26 @@ segment** such as the legal entity code.
 
 ## Where to set them up
 
-- Organization administration pages (form `NumberSequenceTableListPage`).
-- Each module's **parameters** page has a Number sequences tab that maps
-  references (e.g. "Purchase order") to a sequence.
-- [general knowledge] Menu path: **Organization administration → Number
+- Associate a reference with a sequence in its intended scope.
+- Check the reference assignment and scope when the same number
+  appears in two companies.
+- Setup path: **Organization administration → Number
   sequences → Number sequences**.
+
+## Common mistake and debugging
+
+Choosing continuous numbering "to be safe" costs performance and may need
+cleanup. If a number is missing, first ask whether the sequence is
+non-continuous, where gaps are normal. For a duplicate, compare the scope
+and company before looking at the format.
+
+## Interview and active recall
+
+- **Interview:** When is a continuous sequence justified? When a regulation does not allow gaps.
+- **Recall:** What does `####` produce for the number 39?
 
 ## Related
 
 - [[procure-to-pay]] (PO numbers, invoice vouchers)
 - [[financial-dimensions]]
+- [[learn-ledger]]

@@ -71,7 +71,7 @@ multi-step procedures in `.claude/skills/`, not here.
 
 ## Topic map (seed — grow it as sources arrive)
 
-- Platform: [[aot-and-models]], [[extensions-vs-overlayering]],
+- Platform: [[models-and-packages]], [[extensions-vs-overlayering]],
   [[chain-of-command]], [[event-handlers]]
 - Data: [[tables-and-table-relations]], [[data-entities]],
   [[financial-dimensions]], [[number-sequences]]
