@@ -1,4 +1,4 @@
-# Phase 2 handoff · 2026-12-19
+# Phase 2 handoff · updated 2026-12-23
 
 Base `566960f`. Use [the index](wiki/index.md) for a page inventory,
 [the roadmap](output/learning-roadmap.md) to study and
@@ -6,9 +6,9 @@ Base `566960f`. Use [the index](wiki/index.md) for a page inventory,
 
 | Area | Completed | Evidence still needed |
 | --- | --- | --- |
-| Original wiki | Reviewed all ten seed topics. Replaced unsupported example signatures and menu paths with sourced examples or narrower guidance. | Recheck version-sensitive guidance on the target release. |
-| Expansion | 11 X++ and UI topics, 7 frameworks, 9 business and finance topics, 3 architecture and lifecycle topics | Compile teaching snippets and record actual failures in an authorized sandbox. |
-| Provenance | Retrieved 65 distinct Microsoft Learn article URLs, including two archived Query API references. Six thematic summaries link each source to topics. | Confirm Query and QueryRun signatures on the target build. No eligible raw notes existed at audit time. |
+| Original wiki | Reviewed all ten seed topics and brought them to the page contract. Replaced unsupported example signatures and menu paths with sourced examples or narrower guidance. | Recheck version-sensitive guidance on the target release. |
+| Expansion | 11 X++ and UI topics, 7 frameworks, 13 business and finance topics, 3 architecture and lifecycle topics | Compile teaching snippets and record actual failures in an authorized sandbox. |
+| Provenance | Retrieved 76 distinct Microsoft Learn article URLs, including two archived Query API references. Six thematic summaries link each source to topics. | Confirm Query and QueryRun signatures on the target build. No eligible raw notes existed at audit time. |
 | Study | Ten new resources including six labs and 30 interview questions | Capture recall scores and sanitized observations after practice. |
 | Project | [Three source studies](cases/vendor-delivery.md) at `10aad315` | Native build, sync, deployment, SysTest and acceptance matrix remain pending. |
 
@@ -25,8 +25,11 @@ topic pairs. Index and summary hubs are excluded. The original PNG is historical
 
 ## Phase 2 verification record
 
-- Offline audit passed for 40 topics, six source summaries and 69 linked topic pairs.
-- Independent YAML check covered the topic and source headers. All 11 Mermaid blocks parsed with Mermaid 11. The SVG was rendered and inspected.
+- 2026-12-23: offline audit passed for 44 topics, six source summaries and
+  81 linked topic pairs. The rebuilt SVG was rendered and inspected. The
+  two new Mermaid blocks were not run through a Mermaid parser.
+- 2026-12-19: independent YAML check covered the 40 topic and six source
+  headers of that date. All 11 Mermaid blocks parsed with Mermaid 11.
 - Temporary-copy tests detected missing metadata, invalid sources, missing summaries, broken wiki and file links, an absent backlink, isolation and a stale graph.
 - No native F&O execution or scheduling was performed.
 
@@ -38,6 +41,19 @@ topic pairs. Index and summary hubs are excluded. The original PNG is historical
    execution. Add a tested parameter contract and retry lab.
 3. Complete the vendor project's native acceptance matrix with restricted
    users, concurrent scans, rendered report and read-only entity tests.
-4. Add evidence-backed pages on inventory dimensions and costing, posting
-   profiles and period close. Recheck cloud administration guidance and
-   report extension options against the actual deployment.
+4. Recheck cloud administration guidance and report extension options
+   against the actual deployment.
+
+Items 1 to 4 need an authorized F&O environment and stay pending.
+
+Done on 2026-12-23: [inventory dimensions](wiki/inventory-dimensions.md),
+[inventory costing](wiki/inventory-costing.md),
+[posting profiles](wiki/posting-profiles.md) and
+[period close](wiki/period-close.md).
+
+## Next without an environment
+
+1. Add interview questions and a paper lab for the four new topics.
+2. Expand one small cluster from Learn: standard cost and variances,
+   sales tax posting, or bank reconciliation.
+3. Add the first eligible note to `raw/` and run the ingest workflow.
