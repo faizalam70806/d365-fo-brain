@@ -27,7 +27,7 @@ topic pairs. Index and summary hubs are excluded. The original PNG is historical
 
 - 2026-12-23: offline audit passed for 44 topics, six source summaries and
   81 linked topic pairs. The rebuilt SVG was rendered and inspected. The
-  two new Mermaid blocks were not run through a Mermaid parser.
+  two new Mermaid blocks rendered correctly on GitHub.
 - 2026-12-19: independent YAML check covered the 40 topic and six source
   headers of that date. All 11 Mermaid blocks parsed with Mermaid 11.
 - Temporary-copy tests detected missing metadata, invalid sources, missing summaries, broken wiki and file links, an absent backlink, isolation and a stale graph.
