@@ -2,7 +2,7 @@
 type: module
 module: General ledger
 sources: [https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-ledger, https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/configure-account-structures, https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimension-sets, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/financial/dimension-fk-edt-usage]
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # General ledger
@@ -52,4 +52,6 @@ A balanced voucher can still carry a valid but incorrect dimension. Trace the po
 - [[record-to-report]]
 - [[account-structures]]
 - [[financial-dimensions]]
+- [[posting-profiles]]
+- [[period-close]]
 - [[learn-ledger]]

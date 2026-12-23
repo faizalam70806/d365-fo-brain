@@ -2,7 +2,7 @@
 type: process
 module: Procurement and sourcing
 sources: [https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/record-receipt-goods-purchase-order, https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching, https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/physical-financial-updates]
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Product receipts
@@ -51,4 +51,5 @@ Accepting a default ordered quantity can overstate a partial delivery. Compare w
 - [[procure-to-pay]]
 - [[inventory-management]]
 - [[accounts-payable]]
+- [[posting-profiles]]
 - [[learn-operations]]

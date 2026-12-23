@@ -2,7 +2,7 @@
 type: module
 module: Inventory
 sources: [https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/physical-financial-updates, https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/record-receipt-goods-purchase-order]
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Inventory management
@@ -50,4 +50,6 @@ Adding boxes and individual units without a conversion produces an invalid total
 
 - [[order-to-cash]]
 - [[product-receipts]]
+- [[inventory-dimensions]]
+- [[inventory-costing]]
 - [[learn-operations]]

@@ -2,7 +2,7 @@
 type: module
 module: Accounts payable
 sources: [https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching, https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/tasks/vendor-payment-overview, https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/settlement-overview, https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/source-to-pay-manage-accounts-payable-overview]
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Accounts payable
@@ -53,5 +53,6 @@ Correcting the price leaves a quantity discrepancy. Inspect the actual matching 
 - [[product-receipts]]
 - [[record-to-report]]
 - [[accounts-receivable]]
+- [[posting-profiles]]
 - [[learn-operations]]
 - [[procure-to-pay]]

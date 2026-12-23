@@ -2,7 +2,7 @@
 type: process
 module: General ledger
 sources: [https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/record-to-report-areas, https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-ledger, https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimension-sets, https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/settlement-overview]
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Record to report
@@ -58,4 +58,5 @@ Posting a balancing entry before tracing the difference can conceal a filter err
 - [[general-ledger]]
 - [[accounts-receivable]]
 - [[accounts-payable]]
+- [[period-close]]
 - [[learn-ledger]]
