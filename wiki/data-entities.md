@@ -2,7 +2,7 @@
 type: concept
 module: Platform / Data management
 sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/data-entities, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/data-import-export-job, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/customization-overlayering-extensions]
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Data entities
@@ -10,6 +10,13 @@ updated: 2026-12-19
 **One line:** a business-friendly, de-normalized view over one or more
 tables (e.g. one "Customer" entity instead of a dozen normalized tables),
 used for integration, import/export and APIs.
+
+## One vendor, one row
+
+Contoso sends its vendor list to another system. The receiver wants one
+readable row per vendor. The data behind that row can sit in several
+normalized tables. The entity hides that split and gives the integration
+one stable shape.
 
 ## Two ways they're used
 
@@ -51,6 +58,18 @@ the full job order.
 
 Entities can be extended (add fields) and their methods wrapped with
 [[chain-of-command]] using `tableStr(...)`.
+
+## Common mistake and debugging
+
+Enabling only one switch and testing the other route is a common trap. If
+an OData collection is missing, check **Enable public API** and the public
+collection name. If an entity is missing in data management, check its
+second switch and refresh the entity list.
+
+## Interview and active recall
+
+- **Interview:** Why load vendors before purchase orders? The order references a vendor that must already exist.
+- **Recall:** Which switch creates a staging table, and which exposes an API?
 
 ## Related
 
