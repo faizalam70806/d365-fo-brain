@@ -2,7 +2,7 @@
 
 Cover the last column. Give a 60-second answer and a concrete failure
 case. Score 0 for a guess, 1 for the mechanism and 2 for a mechanism
-with evidence. Repeat weak topics after a day. Maximum 60.
+with evidence. Repeat weak topics after a day. Maximum 76.
 
 | # | Question | Answer checkpoint and source |
 | ---: | --- | --- |
@@ -36,13 +36,22 @@ with evidence. Repeat weak topics after a day. Maximum 60.
 | 28 | Why can two users see different data in the same environment? | Company context and security policies matter. [[architecture-and-development]] |
 | 29 | What evidence closes a missing-column issue after a schema change? | A successful sync after compilation plus a targeted field test. [[database-synchronization]] |
 | 30 | Why preserve an artifact ID alongside a commit? | It identifies what actually reached the target. [[build-and-deployment]] |
+| 31 | Why can one item have two average costs in the same company? | A financially tracked dimension, such as warehouse, keeps its cost separate. [[inventory-dimensions]] |
+| 32 | A team wants to add cost tracking by warehouse after a year of transactions. What do you warn them about? | The Financial inventory option is locked once transactions exist. Moving the product to another storage group needs zero on-hand and no transactions open for valuation. [[inventory-dimensions]] |
+| 33 | Why did cost of goods sold change with no new shipment? | Inventory close replaced the running average estimate with the cost from the valuation method. [[inventory-costing]] |
+| 34 | Close warns that an issue was not fully settled. What do you check first? | Receipts whose vendor invoice is still missing. The **Check open quantities** report lists issues that cannot settle. [[inventory-costing]] |
+| 35 | Two vendors share a group but post to different accounts. Why? | One has a Table line, which is searched before Group and All. [[posting-profiles]] |
+| 36 | Goods were received but there is no ledger voucher. Is that always an error? | No. Receipt posting depends on a parameter and on item model group options. Check those before calling it a defect. [[posting-profiles]] |
+| 37 | When would you choose On hold over Permanently closed? | Until adjustments and audits are complete, because only On hold can be reopened. [[period-close]] |
+| 38 | Every task in the close workspace is complete. Are the books right? | Not proven. The workspace tracks work. Reconciled balances are the evidence. [[period-close]] |
 
 ## Follow-up round
 
 1. Sketch a missing-column investigation. Ask the interviewer which environment was deployed.
 2. Defend a negative role test for a report. Explain why an administrator's successful run gives insufficient evidence.
 3. Explain which parts of your answer are proposed tests and which you have personally observed.
+4. A manager asks why January margin moved in February. Explain it in one minute using an estimate, a final cost and a posting date.
 
 ## Wiki sources
 
-[[systest-framework]] · [[debugging-xpp]]
+[[systest-framework]] · [[debugging-xpp]] · [[inventory-costing]] · [[period-close]]

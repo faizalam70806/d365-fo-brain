@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 · Practice for costing and close
+
+- Added eight interview questions and a paper lab that closes one month,
+  with worked answers. No F&O environment is needed.
+
 ## 2026-12-23 · Costing, posting and close
 
 - Added inventory dimensions, inventory costing, posting profiles and

@@ -47,10 +47,61 @@ task. Specify how to detect duplicates after a partial commit. Use
 [[database-synchronization]], [[security-roles-duties-privileges]] and
 [[batch-processing]]. **Pass:** identify every runtime check still unexecuted.
 
+## 7 · Close January on paper
+
+One item, valued by FIFO. No marking, charges or opening stock. Every
+receipt and the issue are already invoiced.
+
+| Date | Event | Warehouse | Quantity | Unit cost |
+| --- | --- | --- | ---: | ---: |
+| 5 January | Receipt | A | 10 | 20.00 |
+| 12 January | Receipt | A | 10 | 26.00 |
+| 15 January | Receipt | B | 5 | 35.00 |
+| 20 January | Issue | A | 14 | ? |
+
+Work through the four parts before opening the answers.
+
+1. **Cost it.** Warehouse is financially tracked. Find the posted cost of
+   the issue, its cost after inventory close, and the adjustment.
+   Use [[inventory-costing]].
+2. **Change one switch.** Repeat with warehouse *not* financially
+   tracked. Say which figures change and why. Use [[inventory-dimensions]].
+3. **Pick the account.** The profile has a Table line for V-100 (200110),
+   a Group line for DOM (200120) and an All line (200100). V-200 is in
+   DOM and V-300 is in no listed group. Name the account for each of the
+   three vendors. Use [[posting-profiles]].
+4. **Handle a late invoice.** Inventory close has run through 31 January
+   and the period is on hold. On 3 February an invoice for a stocked item
+   arrives, dated 28 January. List what blocks it, and what the team must
+   undo to post it in January. Use [[period-close]].
+
+<details>
+<summary>Answers</summary>
+
+| Part | Running average | Posted cost | After close | Adjustment | Stock value left |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 · Tracked by warehouse | 23.00 (A only) | 322.00 | 304.00 | −18.00 | A 156 + B 175 = 331 |
+| 2 · Not tracked | 25.40 (A and B) | 355.60 | 304.00 | −51.60 | 331 |
+
+- **Part 1:** FIFO takes 10 at 20.00 and 4 at 26.00.
+- **Part 2:** the estimate now includes the expensive units in B, so the
+  adjustment grows. The final cost matches here only because the two
+  oldest receipts cover the issue in both cases.
+- **Part 3:** V-100 posts to 200110, V-200 to 200120 and V-300 to 200100.
+- **Part 4:** two things block it, the period status and the inventory
+  close. Reopen the period and reverse that close, post the invoice, then
+  run inventory close again and put the period back on hold. The other
+  choice is to leave January closed and agree on a February posting date.
+
+</details>
+
+**Pass:** explain why the adjustment differs between parts 1 and 2 while
+the final cost does not.
+
 | Lab | Expected | Observed | Evidence or blocker | Retest date |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
 ## Wiki sources
 
-[[debugging-xpp]] · [[systest-framework]] · [[build-and-deployment]]
+[[debugging-xpp]] · [[systest-framework]] · [[build-and-deployment]] · [[inventory-dimensions]] · [[inventory-costing]] · [[posting-profiles]] · [[period-close]]
