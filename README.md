@@ -56,8 +56,7 @@ a separate public project.
 I save what I learn into `raw/`. Sources become linked wiki pages, and
 questions are answered from that wiki only. Public Learn articles can
 also support a page directly. The idea comes from Andrej Karpathy's
-"LLM Wiki" pattern. An AI agent writes the pages from sources and rules
-I choose. See [AI use](AI_USE.txt).
+"LLM Wiki" pattern. See [AI use](AI_USE.txt).
 
 | Folder | What's in it | Who writes it |
 | :--- | :--- | :--- |
