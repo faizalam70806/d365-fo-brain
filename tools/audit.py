@@ -5,6 +5,7 @@ import datetime
 from html import escape
 from pathlib import Path
 import re
+import textwrap
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,9 +69,11 @@ def draw(groups, edges, titles):
         for n in items:
             y += 31
             nodes[n] = x, y, color
-            title = escape(titles[n])
-            size = min(17, 665 // len(title))
-            labels.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{color}"/><text x="{tx}" y="{y+5}" text-anchor="{anchor}" font-size="{size}" fill="#182b40">{title}</text>')
+            labels.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{color}"/>')
+            # Wrap long titles so every label keeps the same readable size.
+            for row, part in enumerate(textwrap.wrap(titles[n], 38)):
+                y += 20 if row else 0
+                labels.append(f'<text x="{tx}" y="{y+5}" text-anchor="{anchor}" font-size="17" fill="#182b40">{escape(part)}</text>')
         heights[side] = y + 55
     for a, b in sorted(edges):
         x, y, c = nodes[a]
