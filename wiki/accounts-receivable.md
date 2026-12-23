@@ -2,7 +2,7 @@
 type: module
 module: Accounts receivable
 sources: [https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/order-to-cash-areas-overview, https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/settlement-overview]
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Accounts receivable
@@ -50,4 +50,5 @@ A bank receipt alone does not identify the invoice cleared. Trace allocation and
 - [[order-to-cash]]
 - [[record-to-report]]
 - [[accounts-payable]]
+- [[posting-profiles]]
 - [[learn-operations]]

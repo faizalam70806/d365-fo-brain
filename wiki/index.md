@@ -1,13 +1,13 @@
 ---
 type: index
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Index
 
 Start with [[architecture-and-development]], then [[xpp-fundamentals]]
 and [[record-buffers]]. Follow a [[procure-to-pay]] document into
-[[record-to-report]]. Choose your next practice task in the
+[[record-to-report]] and [[period-close]]. Choose your next practice task in the
 [roadmap](../output/learning-roadmap.md).
 
 Each topic below has an Obsidian link and a GitHub reading link.
@@ -27,10 +27,13 @@ There are no user-supplied raw notes to ingest yet.
 - [[extensions-vs-overlayering]] · [read](extensions-vs-overlayering.md) — Extensions add functionality from a separate package. Legacy overlayering replaced standard elements in a higher layer.
 - [[financial-dimensions]] · [read](financial-dimensions.md) — accounting attributes (department, cost center, project…) that become **segments of the ledger account**, so you can slice the P&L or trial balance by them.
 - [[forms-and-patterns]] · [read](forms-and-patterns.md) — A form presents data and actions. A pattern guides its structure, control properties and layout.
+- [[inventory-costing]] · [read](inventory-costing.md) — Inventory costing values each issue at an estimate first, then inventory close settles it against receipts using the item's valuation method.
+- [[inventory-dimensions]] · [read](inventory-dimensions.md) — Inventory dimensions describe which variant of an item you hold, where it is and which batch or serial it belongs to.
 - [[menu-items]] · [read](menu-items.md) — A menu item gives navigation a named target and can serve as a security entry point.
 - [[models-and-packages]] · [read](models-and-packages.md) — a model organizes elements at design time. Its package groups one or more models for compilation and deployment.
 - [[number-sequences]] · [read](number-sequences.md) — the engine that generates readable, unique IDs for records and documents: customer accounts, purchase orders, vouchers.
 - [[odata-and-data-management]] · [read](odata-and-data-management.md) — the two integration paths built on data-entities: OData for real-time API calls, and data management for bulk, scheduled import/export.
+- [[posting-profiles]] · [read](posting-profiles.md) — A posting profile tells the system which main accounts to use when a business document posts to the ledger.
 - [[queries]] · [read](queries.md) — A Query describes a selection. QueryRun executes it and moves through its results.
 - [[rdp-and-temporary-tables]] · [read](rdp-and-temporary-tables.md) — A report data provider (RDP) uses X++ to prepare a dataset, often by populating a temporary table.
 - [[record-buffers]] · [read](record-buffers.md) — A table variable holds the current field values that X++ reads or prepares to write.
@@ -58,6 +61,7 @@ There are no user-supplied raw notes to ingest yet.
 ## Processes
 
 - [[order-to-cash]] · [read](order-to-cash.md) — Order to cash follows a customer sale from order through fulfillment, invoicing and collection.
+- [[period-close]] · [read](period-close.md) — Period close finishes a period's postings, checks the balances and then stops further posting to that period.
 - [[procure-to-pay]] · [read](procure-to-pay.md) — the end-to-end flow from "we need something" to "the supplier is paid". Microsoft's guidance calls the wider version **Source to pay**.
 - [[product-receipts]] · [read](product-receipts.md) — A product receipt records what arrived against a purchase order and creates a receipt journal.
 - [[record-to-report]] · [read](record-to-report.md) — Record to report turns recorded activity into reconciled balances and financial statements.
