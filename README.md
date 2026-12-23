@@ -5,18 +5,25 @@ Operations, X++ and SQL.** Each page explains one idea with a business
 example, a common mistake and a recall question, and cites the public
 Microsoft Learn article behind it.
 
+<p align="center"><a href="assets/wiki-graph.svg"><img src="assets/wiki-graph.svg" width="560" alt="Brain-shaped map of 44 wiki topics in six coloured groups, with fibres joining the pages that link to each other"></a></p>
+
+The map is drawn from the pages' own links by [a small Python script](tools/audit.py).
+Select it to open it full size.
+
 **44 topics · 6 Microsoft Learn reading guides · 11 practice files · 3 code studies**
+
+An offline audit checks the links, sources and this map. The X++ snippets
+have not been compiled or run yet. To run the audit yourself:
+
+```bash
+python3 tools/audit.py
+```
 
 | I want to… | Start here | Then |
 | :--- | :--- | :--- |
 | **Learn** | [Learning roadmap](output/learning-roadmap.md) | Follow a [partial receipt](wiki/product-receipts.md) into [invoice matching](wiki/accounts-payable.md) and [payment](wiki/vendor-payment-journals.md) |
 | **Look up** | [Wiki index](wiki/index.md) | [Glossary](output/technical-glossary.md) or [X++ cheat sheet](output/xpp-developer-cheat-sheet.md) |
 | **Practise** | [Hands-on labs](output/hands-on-labs.md) | [Interview bank](output/interview-bank.md) and [revision workbook](output/revision-workbook.md) |
-
-[![Brain-shaped map of 44 wiki topics in six coloured groups, with fibres joining the pages that link to each other](assets/wiki-graph.svg)](assets/wiki-graph.svg)
-
-The map is drawn from the pages' own links by [a small Python script](tools/audit.py).
-Select it to open it full size.
 
 ## What it covers
 
