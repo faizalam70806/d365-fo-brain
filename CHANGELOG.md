@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-23 · Costing, posting and close
+
+- Added inventory dimensions, inventory costing, posting profiles and
+  period close, each checked against Microsoft Learn. Linked them from
+  related topics, the index, the roadmap, glossary and process reference.
+- Added missing examples, failure checks and recall questions to seven
+  original topics.
+- Redesigned the README around learning, lookup and practice. Setup,
+  daily use and the 30-day plan now sit in collapsed sections.
+- The graph generator wraps long titles, so every label is the same size.
+
 ## 2026-12-19 · Phase 2
 
 - Expanded the original ten topics, including handler signatures, model
