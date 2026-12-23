@@ -9,7 +9,9 @@
   original topics.
 - Redesigned the README around learning, lookup and practice. Setup,
   daily use and the 30-day plan now sit in collapsed sections.
-- The graph generator wraps long titles, so every label is the same size.
+- Redrew the topic graph as a brain: topics sit on the cortex as neurons,
+  links run inside as fibres and node size shows how connected a page is.
+  Every label is the same size.
 
 ## 2026-12-19 · Phase 2
 

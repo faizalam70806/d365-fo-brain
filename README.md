@@ -13,10 +13,10 @@ Microsoft Learn article behind it.
 | **Look up** | [Wiki index](wiki/index.md) | [Glossary](output/technical-glossary.md) or [X++ cheat sheet](output/xpp-developer-cheat-sheet.md) |
 | **Practise** | [Hands-on labs](output/hands-on-labs.md) | [Interview bank](output/interview-bank.md) and [revision workbook](output/revision-workbook.md) |
 
-[![Topic connections drawn from reciprocal wiki links](assets/wiki-graph.svg)](assets/wiki-graph.svg)
+[![Brain-shaped map of 44 wiki topics in six coloured groups, with fibres joining the pages that link to each other](assets/wiki-graph.svg)](assets/wiki-graph.svg)
 
-Each line joins two topics that link to each other. Select the graph to
-open it full size.
+The map is drawn from the pages' own links by [a small Python script](tools/audit.py).
+Select it to open it full size.
 
 ## What it covers
 
