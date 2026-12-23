@@ -1,48 +1,77 @@
 # D365 F&O Brain
 
 **A linked knowledge base for learning Microsoft Dynamics 365 Finance &
-Operations, X++ and SQL, browsed in Obsidian.**
+Operations, X++ and SQL.** Each page explains one idea with a business
+example, a common mistake and a recall question, and cites the public
+Microsoft Learn article behind it.
 
-I save what I learn into `raw/`. Each source becomes linked wiki pages,
-and my questions are answered from that wiki only. The vault grows a
-little every day, and the graph shows how D365 concepts connect.
+**44 topics · 6 Microsoft Learn reading guides · 11 practice files · 3 code studies**
 
-Built on Andrej Karpathy's "LLM Wiki" pattern.
+| I want to… | Start here | Then |
+| :--- | :--- | :--- |
+| **Learn** | [Learning roadmap](output/learning-roadmap.md) | Follow a [partial receipt](wiki/product-receipts.md) into [invoice matching](wiki/accounts-payable.md) and [payment](wiki/vendor-payment-journals.md) |
+| **Look up** | [Wiki index](wiki/index.md) | [Glossary](output/technical-glossary.md) or [X++ cheat sheet](output/xpp-developer-cheat-sheet.md) |
+| **Practise** | [Hands-on labs](output/hands-on-labs.md) | [Interview bank](output/interview-bank.md) and [revision workbook](output/revision-workbook.md) |
 
-<img src="assets/wiki-graph.png" width="100%" alt="Link graph of the wiki so far: data entities, chain of command, extensions vs overlayering, procure to pay and six more D365 concepts connected by their cross-references">
+[![Brain-shaped map of 44 wiki topics in six coloured groups, with fibres joining the pages that link to each other](assets/wiki-graph.svg)](assets/wiki-graph.svg)
 
-<sub>The wiki's link graph so far, drawn from the pages' own <code>[[links]]</code>.</sub>
+The map is drawn from the pages' own links by [a small Python script](tools/audit.py).
+Select it to open it full size.
 
-## What's inside so far
+## What it covers
 
-10 linked wiki pages, each sourced from Microsoft Learn:
+| Area | Good first pages |
+| :--- | :--- |
+| X++ and data | [X++ fundamentals](wiki/xpp-fundamentals.md) · [Select and joins](wiki/select-and-joins.md) · [Tables and relations](wiki/tables-and-table-relations.md) |
+| Extending the standard app | [Extensions vs overlayering](wiki/extensions-vs-overlayering.md) · [Chain of Command](wiki/chain-of-command.md) · [Event handlers](wiki/event-handlers.md) |
+| Business processes | [Procure to pay](wiki/procure-to-pay.md) · [Order to cash](wiki/order-to-cash.md) · [Record to report](wiki/record-to-report.md) |
+| Stock, cost and ledger | [Inventory costing](wiki/inventory-costing.md) · [Posting profiles](wiki/posting-profiles.md) · [Period close](wiki/period-close.md) |
+| Integration and reports | [Data entities](wiki/data-entities.md) · [OData and data management](wiki/odata-and-data-management.md) · [SSRS reports](wiki/ssrs-reports.md) |
+| Release and security | [Build and deployment](wiki/build-and-deployment.md) · [SysTest](wiki/systest-framework.md) · [Security roles](wiki/security-roles-duties-privileges.md) |
 
-- **Extensibility:** Chain of Command · Extensions vs overlayering ·
-  Event handlers · Models and packages
-- **Data:** Data entities · OData and data management · Financial
-  dimensions · Number sequences
-- **Security:** Roles, duties and privileges
-- **Process:** Procure to pay (with a flow diagram)
+## Practice library
 
-Plus `output/xpp-extensibility-cheat-sheet.md`. Anything not yet confirmed
-by a source is marked **[general knowledge]**. The list of gaps to fill
-next is at the bottom of [`wiki/index.md`](wiki/index.md).
+| Use it to | Files |
+| :--- | :--- |
+| **Study** | [Learning roadmap](output/learning-roadmap.md) · [Hands-on labs](output/hands-on-labs.md) · [Revision workbook](output/revision-workbook.md) · [Interview bank](output/interview-bank.md) |
+| **Look up** | [X++ developer cheat sheet](output/xpp-developer-cheat-sheet.md) · [Extensibility cheat sheet](output/xpp-extensibility-cheat-sheet.md) · [SQL to X++](output/sql-to-xpp.md) · [Glossary](output/technical-glossary.md) · [Business process reference](output/erp-process-reference.md) |
+| **Fix a problem** | [Troubleshooting](output/troubleshooting.md) · [Debugging checklist](output/debugging-checklist.md) |
+
+[Vendor delivery code studies](cases/vendor-delivery.md) follow a purchase
+order button, exception scan, security grants, report and OData entity in
+a separate public project.
+
+## What is verified, and what is not
+
+- **Checked:** wiki pages cite Microsoft Learn articles, and an offline
+  audit checks links, sources and the graph.
+- **Not run yet:** all X++ teaching snippets are untested. The vendor
+  project passed its offline checks, but its native compilation and
+  runtime verification are pending.
+- **Next:** see the open evidence and queue in [PROGRESS.md](PROGRESS.md)
+  and past changes in the [changelog](CHANGELOG.md).
 
 ## How it works
 
+I save what I learn into `raw/`. Sources become linked wiki pages, and
+questions are answered from that wiki only. Public Learn articles can
+also support a page directly. The idea comes from Andrej Karpathy's
+"LLM Wiki" pattern. See [AI use](AI_USE.txt).
+
 | Folder | What's in it | Who writes it |
 | :--- | :--- | :--- |
-| `raw/` | Sources: my notes, doc excerpts, transcripts, X++ labs | Me (Claude never edits it) |
-| `wiki/` | One linked page per concept, process, table or class | Claude |
-| `output/` | Cheat sheets, explainers, weekly reviews, post drafts | Claude, from `wiki/` only |
+| `raw/` | Sources: my notes, doc excerpts, transcripts, X++ labs | Me (read-only for agents) |
+| `wiki/` | One linked page per concept, process, table or class | Claude or another agent |
+| `output/` | Cheat sheets, explainers, weekly reviews, post drafts | Agents, from `wiki/` only |
+| `cases/` | Observations from a public project, pinned to a commit | Agents |
 | `CLAUDE.md` | The rulebook Claude loads every session | Me + Claude |
 | `.claude/skills/` | Saved workflows: `ingest`, `ask`, `weekly-review`, `draft-post` | — |
 
-`.claude/settings.json` **enforces** the rules: Claude is denied edits to
-`raw/`, `rm`, and `git push`. Rules in `CLAUDE.md` are requests;
-permissions are guarantees.
+GitHub readers can use the **read** links in the index. For interactive
+backlinks, open the folder as an [Obsidian](https://obsidian.md) vault.
 
-## Set up (about 20 minutes)
+<details>
+<summary><b>Set it up with Claude Code (optional)</b></summary>
 
 1. Install [Claude Desktop](https://claude.com/download) (Pro or Max) and
    [Obsidian](https://obsidian.md).
@@ -56,13 +85,18 @@ permissions are guarantees.
    > projects" and "How to talk to me" sections of CLAUDE.md. Keep it
    > under 200 lines.
 
-5. Add one source to `raw/` (see `raw/_how-to-add-sources.md`), then:
-
-   > /ingest
-
+5. Add one source to `raw/` (see [how to add sources](raw/_how-to-add-sources.md)),
+   then type `/ingest`.
 6. Open Obsidian's graph view.
 
-## Daily use
+The Claude settings deny raw edits, removal commands and `git push`.
+Files in `raw/` that begin with an underscore are instructions and are
+skipped.
+
+</details>
+
+<details>
+<summary><b>Daily use</b></summary>
 
 | You want to… | Type |
 | :--- | :--- |
@@ -71,37 +105,58 @@ permissions are guarantees.
 | Check wiki health | `/weekly-review` |
 | Draft a learn-in-public post | `/draft-post` |
 
-## Autopilot (optional)
+These are manual prompts. The repository installs no timers. Ingest when
+you add notes and ask for a read-only review once a week. Drafts stay
+local until you publish them.
 
-In the Code tab: **Scheduled → New task**, local, this folder.
+</details>
 
-- **nightly-ingest** (daily): *Run the ingest skill on any new files in
-  raw/, then write output/daily-log.md with three lines: what you added,
-  what you changed, what needs my decision.*
-- **weekly-review** (Sundays): *Run the weekly-review skill.*
+<details>
+<summary><b>30-day plan</b></summary>
 
-Local tasks only run while the app is open and the computer is awake.
+- **Week 1, build:** set up, ingest 5 sources, save 2 answers, plan reviews.
+- **Week 2, feed:** 3 sources a day, 1 question a day.
+- **Week 3, connect:** map Procure-to-Pay end to end; first cheat sheet in `output/`.
+- **Week 4, tighten:** run the review twice, merge weak pages, screenshot the graph.
+
+</details>
+
+<details>
+<summary><b>Continue with another coding agent</b></summary>
+
+Read [AGENTS.md](AGENTS.md) for eight manual workflows and
+[PROGRESS.md](PROGRESS.md) for open evidence. Other tools must follow the
+same boundaries as Claude. The checker needs Python 3.9 or later and no
+packages. Run it from the root:
+
+```bash
+python3 tools/audit.py
+```
+
+After changing links, rebuild the graph:
+
+```bash
+python3 tools/audit.py --graph
+```
+
+</details>
 
 ## Privacy
 
-This vault contains only public Microsoft documentation and demo data
-(Contoso / USMF). No client, employer or customer data. Everything
-Claude reads is sent to the model.
-
-## 30-day plan
-
-- **Week 1 — build:** set up, ingest 5 sources, save 2 answers, schedule tasks.
-- **Week 2 — feed:** 3 sources a day, 1 question a day.
-- **Week 3 — connect:** map Procure-to-Pay end to end; first cheat sheet in `output/`.
-- **Week 4 — tighten:** run the review twice, merge weak pages, screenshot the graph.
+Use public Learn material and synthetic Contoso or USMF examples. Keep
+public project observations in `cases/`. Exclude private business data,
+credentials and identifying runtime logs from model inputs and commits.
 
 ## Feedback
 
-If this setup helps you learn D365, a ⭐ helps other people find it. Spotted a mistake in a wiki page? [Open an issue](https://github.com/faizalam70806/d365-fo-brain/issues) with the page name and the correct source.
+If this helps you learn D365, a ⭐ helps other people find it. Spotted a
+mistake in a wiki page? [Open an issue](https://github.com/faizalam70806/d365-fo-brain/issues)
+with the page name and the correct source.
 
 ## License
 
-[MIT](LICENSE). The wiki summarises public Microsoft Learn documentation, which keeps its own terms.
+[MIT](LICENSE). The wiki summarises public Microsoft Learn documentation,
+which keeps its own terms.
 
 ---
 

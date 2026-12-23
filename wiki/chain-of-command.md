@@ -1,8 +1,8 @@
 ---
 type: concept
 module: Platform / X++ extensibility
-sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc]
-updated: 2026-12-05
+sources: [https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc, https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/customization-overlayering-extensions]
+updated: 2026-12-23
 ---
 
 # Chain of Command (CoC)
@@ -10,6 +10,12 @@ updated: 2026-12-05
 **One line:** a way to add your own logic before and/or after a standard
 method by *wrapping* it in an extension class, without changing Microsoft's
 code.
+
+## A business reason to wrap
+
+Contoso wants an extra credit check whenever a standard method confirms
+an order. Wrapping that method runs the check for every caller of it. The
+standard logic still runs, because the wrapper calls `next`.
 
 ## How it works
 
@@ -19,9 +25,11 @@ method with the **same signature** as the base method and call
 below it runs after. Several extensions can wrap the same method; they
 form a chain, and each `next` passes control along it.
 
+Untested X++ template. Substitute the real target and signature.
+
 ```xpp
-[ExtensionOf(classStr(MyBaseClass))]
-final class MyBaseClass_Extension
+[ExtensionOf(classStr(DemoBaseClass))]
+final class DemoBaseClass_Extension
 {
     public int doSomething(int _value)
     {
@@ -44,7 +52,8 @@ For tables and data entities the attribute uses `tableStr(...)`; for forms
 - `next` must be a **top-level statement**: not inside `if`, `while`,
   `for` or `do-while`, not after a `return`, not inside a logical
   expression. Since Platform update 21 it may be inside
-  `try`/`catch`/`finally`.
+  `try`/`catch`/`finally`. A method explicitly marked `[Replaceable]`
+  relaxes the unconditional call rule. Never rely on wrapper order.
 - You can wrap **public and protected** methods on classes, tables, data
   entities and forms. Private methods can't be wrapped.
 - **Static** methods can be wrapped (repeat the `static` keyword), except
@@ -68,9 +77,24 @@ CoC is the main tool of the extension model that replaced overlayering
 (see [[extensions-vs-overlayering]]). Your code lives in your own
 [[models-and-packages|model]], so Microsoft updates don't overwrite it.
 
+## Common mistake and debugging
+
+Putting `next` inside an `if` skips standard logic on some paths and is
+not allowed for an ordinary method. If a wrapper never runs, check the
+exact signature, the `ExtensionOf` target, and `[Hookable(false)]` or
+`[Wrappable(false)]` on the method. Then break in the wrapper and read the
+call stack.
+
+## Interview and active recall
+
+- **Interview:** When would you choose a wrapper over a pre/post handler? When you need local state on both sides of `next` or access to protected members.
+- **Recall:** Name three kinds of method you cannot wrap.
+
 ## Related
 
 - [[extensions-vs-overlayering]]
 - [[event-handlers]]
 - [[data-entities]] (entity methods can be wrapped too)
 - [[models-and-packages]]
+- [[learn-extension]]
+- [[xpp-fundamentals]]
