@@ -9,7 +9,7 @@ Base `566960f`. Use [the index](wiki/index.md) for a page inventory,
 | Original wiki | Reviewed all ten seed topics and brought them to the page contract. Replaced unsupported example signatures and menu paths with sourced examples or narrower guidance. | Recheck version-sensitive guidance on the target release. |
 | Expansion | 11 X++ and UI topics, 7 frameworks, 13 business and finance topics, 3 architecture and lifecycle topics | Compile teaching snippets and record actual failures in an authorized sandbox. |
 | Provenance | Retrieved 76 distinct Microsoft Learn article URLs, including two archived Query API references. Six thematic summaries link each source to topics. | Confirm Query and QueryRun signatures on the target build. No eligible raw notes existed at audit time. |
-| Study | Ten new resources including six labs and 30 interview questions | Capture recall scores and sanitized observations after practice. |
+| Study | Ten new resources including seven labs and 38 interview questions | Capture recall scores and sanitized observations after practice. |
 | Project | [Three source studies](cases/vendor-delivery.md) at `10aad315` | Native build, sync, deployment, SysTest and acceptance matrix remain pending. |
 
 ## Validation scope
@@ -51,9 +51,11 @@ Done on 2026-12-23: [inventory dimensions](wiki/inventory-dimensions.md),
 [posting profiles](wiki/posting-profiles.md) and
 [period close](wiki/period-close.md).
 
+Done on 2026-12-24: interview questions 31 to 38 and
+[paper lab 7](output/hands-on-labs.md) for those four topics.
+
 ## Next without an environment
 
-1. Add interview questions and a paper lab for the four new topics.
-2. Expand one small cluster from Learn: standard cost and variances,
+1. Expand one small cluster from Learn: standard cost and variances,
    sales tax posting, or bank reconciliation.
-3. Add the first eligible note to `raw/` and run the ingest workflow.
+2. Add the first eligible note to `raw/` and run the ingest workflow.
