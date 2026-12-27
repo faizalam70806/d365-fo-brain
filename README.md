@@ -68,10 +68,10 @@ also support a page directly. The idea comes from Andrej Karpathy's
 | Folder | What's in it | Who writes it |
 | :--- | :--- | :--- |
 | `raw/` | Sources: my notes, doc excerpts, transcripts, X++ labs | Me (read-only for agents) |
-| `wiki/` | One linked page per concept, process, table or class | Claude or another agent |
+| `wiki/` | One linked page per concept, process, table or class | An AI agent |
 | `output/` | Cheat sheets, explainers, weekly reviews, post drafts | Agents, from `wiki/` only |
 | `cases/` | Observations from a public project, pinned to a commit | Agents |
-| `CLAUDE.md` | The rulebook Claude loads every session | Me + Claude |
+| `CLAUDE.md` | The rulebook Claude loads every session | Me |
 | `.claude/skills/` | Saved workflows: `ingest`, `ask`, `weekly-review`, `draft-post` | — |
 
 GitHub readers can use the **read** links in the index. For interactive
